@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TINT SEOUL ♡ Cute Seoul Plaster Painting Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cute & Super Readable Fonts: Quicksand (EN), Jua (Cute Rounded KR Titles), Pretendard (Crisp KR Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creamMilk: '#FFFDF9',
+                        creamSoft: '#FFF5EB',
+                        cocoa: '#4A3B32',
+                        cocoaLight: '#7D6B60',
+                        strawberry: '#FF8FA3',
+                        strawberryDark: '#FF6B86',
+                        strawberryLight: '#FFE5EC',
+                        butter: '#FFD166',
+                        butterLight: '#FFF3D1',
+                        mint: '#7AE582',
+                        mintLight: '#E3FCE6',
+                        lavender: '#CDB4DB',
+                        lavenderLight: '#F3EBFA',
+                        skyBaby: '#A2D2FF',
+                    },
+                    fontFamily: {
+                        sans: ['"Quicksand"', '"Pretendard"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        cute: ['"Jua"', '"Quicksand"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'sticker': '0 4px 0 #4A3B32',
+                        'sticker-sm': '0 2.5px 0 #4A3B32',
+                        'pink-pop': '0 4px 0 #D95D78',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FCEEE9;
+            color: #4A3B32;
+            -webkit-tap-highlight-color: transparent;
+            word-break: keep-all;
+        }
+        /* Apply cute rounded Jua font to headings & buttons for Korean + English charm */
+        h1, h2, h3, .font-cute {
+            font-family: 'Quicksand', 'Jua', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        /* Polka-dot & cozy cream background */
+        .kawaii-bg {
+            background-color: #FFFDF9;
+            background-image: radial-gradient(#FFD6E0 1.4px, transparent 1.4px);
+            background-size: 20px 20px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes bounceGentle {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-6px) rotate(1.5deg); }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+        @keyframes popConfetti {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-80px) scale(1.2); opacity: 0; }
+        }
+        .animate-bounce-gentle {
+            animation: bounceGentle 3.2s ease-in-out infinite;
+        }
+        .animate-wiggle {
+            animation: wiggle 2.5s ease-in-out infinite;
+        }
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: popConfetti 1.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans font-semibold antialiased selection:bg-strawberry selection:text-white">
+
+    <!-- Mobile App Shell -->
+    <div class="max-w-[480px] mx-auto min-h-screen kawaii-bg shadow-2xl relative pb-28 overflow-x-hidden border-x-2 border-cocoa/15">
+
+        <!-- Sticky Top Header -->
+        <header class="sticky top-0 z-40 bg-creamMilk/95 backdrop-blur-md border-b-2 border-cocoa/10 px-4 py-3 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <!-- Cute Paintbrush + Heart Logo -->
+                <div class="w-10 h-10 rounded-2xl bg-strawberry border-2 border-cocoa shadow-sticker-sm flex items-center justify-center text-white text-lg group-hover:scale-105 transition">
+                    🎨
+                </div>
+                <div>
+                    <div class="flex items-center gap-1">
+                        <span class="font-bold text-xl tracking-tight text-cocoa leading-none">TINT SEOUL</span>
+                        <span class="text-strawberry text-sm">♡</span>
+                    </div>
+                    <span class="text-[11px] font-bold text-cocoaLight block mt-0.5">Kawaii Plaster Café</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2">
+                <!-- My Bookings Ticket Button -->
+                <button onclick="openMyBookingsModal()" id="my-bookings-btn" class="relative px-3 py-1.5 rounded-2xl bg-butterLight border-2 border-cocoa shadow-sticker-sm hover:translate-y-0.5 active:translate-y-1 transition flex items-center gap-1 text-xs font-bold text-cocoa" aria-label="My Bookings">
+                    <span>🎟️</span>
+                    <span class="hidden xs:inline">Passes</span>
+                    <span id="booking-count-badge" class="hidden w-5 h-5 rounded-full bg-strawberry border border-cocoa text-white text-[11px] font-bold flex items-center justify-center">0</span>
+                </button>
+
+                <!-- EN / KR Cute Pill Toggle -->
+                <button onclick="toggleLanguage()" id="lang-toggle" class="px-3 py-1.5 rounded-2xl text-xs font-bold border-2 border-cocoa bg-lavenderLight hover:bg-lavender/50 shadow-sticker-sm active:translate-y-0.5 transition flex items-center gap-1 text-cocoa">
+                    <span id="lang-label">KR 🇰🇷</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Bubbly Navigation Pills -->
+        <nav class="sticky top-[66px] z-30 bg-creamMilk/90 backdrop-blur-sm border-b border-cocoa/10 px-4 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
+            <a href="#intro" data-i18n="navIntro" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold bg-strawberry text-white border-2 border-cocoa shadow-sticker-sm transition">✨ Studio</a>
+            <a href="#collection" data-i18n="navCollection" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-cocoa border-2 border-cocoa/20 hover:border-cocoa transition">🧸 Cuties</a>
+            <a href="#process" data-i18n="navProcess" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-cocoa border-2 border-cocoa/20 hover:border-cocoa transition">🍵 90m Steps</a>
+            <a href="#booking" data-i18n="navBooking" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold bg-butterLight text-cocoa border-2 border-cocoa/30 hover:border-cocoa transition">💌 Book Now</a>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- 1. WORKSHOP INTRODUCTION (워크숍 소개 & 귀여운 배지)       -->
+        <!-- ========================================================= -->
+        <section id="intro" class="px-5 pt-6 pb-8 relative">
+            <!-- Floating Decorative Sparkles -->
+            <span class="absolute top-4 right-6 text-xl animate-wiggle select-none">✨</span>
+            <span class="absolute top-44 left-3 text-lg animate-bounce-gentle select-none">🌸</span>
+
+            <!-- Location Sticker Tag -->
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-mintLight border-2 border-cocoa shadow-sticker-sm text-cocoa text-xs font-bold mb-4">
+                <span>🏡</span>
+                <span data-i18n="locationBadge">Bukchon Hanok Village · 3 min from Anguk Stn.</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-[32px] font-bold leading-[1.15] text-cocoa mb-3 tracking-tight" data-i18n="heroTitle">
+                Paint Your Own Cute Piece of <span class="text-strawberry underline decoration-butter decoration-4 underline-offset-4">Seoul</span>! 🎨
+            </h1>
+            <p class="text-sm text-cocoaLight leading-relaxed mb-6 font-medium" data-i18n="heroSubtitle">
+                Join our cozy 90-minute plaster painting café! Color adorable chubby Seoul landmarks with dreamy pastel or traditional palettes and bring home your sweetest Korea souvenir.
+            </p>
+
+            <!-- Hero Kawaii Illustration Card -->
+            <div class="relative rounded-[28px] bg-gradient-to-br from-strawberryLight via-butterLight to-lavenderLight border-2 border-cocoa shadow-sticker p-5 mb-6 overflow-hidden">
+                <!-- Cute Cloud & Star Doodles -->
+                <div class="flex items-center justify-between gap-3 relative z-10">
+                    <div class="space-y-2.5 max-w-[56%]">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white border-2 border-cocoa text-[11px] font-bold text-strawberryDark shadow-sticker-sm">
+                            💖 1-Day DIY Souvenir
+                        </span>
+                        <h2 class="text-xl font-bold leading-snug text-cocoa" data-i18n="heroCardTitle">
+                            Cozy Art Date in Bukchon
+                        </h2>
+                        <div class="flex flex-wrap gap-1.5 pt-0.5">
+                            <span class="text-[11px] font-bold bg-white/90 border border-cocoa/30 px-2.5 py-1 rounded-full">⏱ 90 Mins</span>
+                            <span class="text-[11px] font-bold bg-white/90 border border-cocoa/30 px-2.5 py-1 rounded-full">🍵 Free Tea</span>
+                            <span class="text-[11px] font-bold bg-white/90 border border-cocoa/30 px-2.5 py-1 rounded-full">🎁 Gift Box</span>
+                        </div>
+                    </div>
+
+                    <!-- Adorable Kawaii Namsan Tower & Blush Clouds SVG -->
+                    <div class="w-36 h-36 shrink-0 animate-bounce-gentle">
+                        <svg viewBox="0 0 150 150" class="w-full h-full drop-shadow-sm">
+                            <!-- Fluffy Pastel Cloud Left -->
+                            <path d="M18 92 Q12 92 12 85 Q12 78 20 78 Q24 70 33 72 Q40 72 41 80 Q47 81 46 87 Q46 92 39 92 Z" fill="#FFFFFF" stroke="#4A3B32" stroke-width="2.5" stroke-linejoin="round"/>
+                            <!-- Fluffy Pastel Cloud Right -->
+                            <path d="M104 64 Q99 64 99 58 Q99 52 106 52 Q110 45 118 47 Q124 47 125 54 Q130 55 129 60 Q129 64 123 64 Z" fill="#FFFFFF" stroke="#4A3B32" stroke-width="2.5" stroke-linejoin="round"/>
+                            
+                            <!-- Cute Mint Hill Base -->
+                            <path d="M30 128 Q75 102 120 128 Z" fill="#80ED99" stroke="#4A3B32" stroke-width="2.8" stroke-linejoin="round"/>
+                            
+                            <!-- Chubby N Seoul Tower Body -->
+                            <rect x="65" y="56" width="20" height="62" rx="6" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.8"/>
+                            <!-- Tower Observatory Pod (Strawberry Pink) -->
+                            <rect x="50" y="38" width="50" height="22" rx="11" fill="#FF8FA3" stroke="#4A3B32" stroke-width="2.8"/>
+                            <!-- Cute Kawaii Face on Observatory! -->
+                            <circle cx="67" cy="48" r="2.5" fill="#4A3B32"/>
+                            <circle cx="83" cy="48" r="2.5" fill="#4A3B32"/>
+                            <!-- Rosy Cheeks -->
+                            <ellipse cx="61" cy="51" rx="3.5" ry="2" fill="#FF4D6D" opacity="0.7"/>
+                            <ellipse cx="89" cy="51" rx="3.5" ry="2" fill="#FF4D6D" opacity="0.7"/>
+                            <!-- Happy Smile -->
+                            <path d="M72 50 Q75 54 78 50" stroke="#4A3B32" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                            
+                            <!-- Top Spire & Heart Tip -->
+                            <line x1="75" y1="18" x2="75" y2="38" stroke="#4A3B32" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M75 18 C75 18 68 12 71 8 C73 6 75 9 75 9 C75 9 77 6 79 8 C82 12 75 18 75 18 Z" fill="#FFD166" stroke="#4A3B32" stroke-width="2"/>
+                            
+                            <!-- Floating Sparkles -->
+                            <path d="M36 42 L38 47 L43 49 L38 51 L36 56 L34 51 L29 49 L34 47 Z" fill="#FFD166" stroke="#4A3B32" stroke-width="1.5"/>
+                            <circle cx="116" cy="90" r="4" fill="#CDB4DB" stroke="#4A3B32" stroke-width="1.8"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Cute Sticker Highlight Badges -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <div class="bg-white p-3 rounded-2xl border-2 border-cocoa shadow-sticker-sm text-center">
+                    <div class="w-10 h-10 mx-auto mb-1.5 rounded-2xl bg-strawberryLight border border-cocoa/30 flex items-center justify-center text-xl">🖌️</div>
+                    <h3 class="text-xs font-bold text-cocoa mb-0.5" data-i18n="hl1Title">Super Easy!</h3>
+                    <p class="text-[11px] text-cocoaLight leading-tight" data-i18n="hl1Desc">Friendly step-by-step guide</p>
+                </div>
+                <div class="bg-white p-3 rounded-2xl border-2 border-cocoa shadow-sticker-sm text-center">
+                    <div class="w-10 h-10 mx-auto mb-1.5 rounded-2xl bg-mintLight border border-cocoa/30 flex items-center justify-center text-xl">🍵</div>
+                    <h3 class="text-xs font-bold text-cocoa mb-0.5" data-i18n="hl2Title">Free K-Tea</h3>
+                    <p class="text-[11px] text-cocoaLight leading-tight" data-i18n="hl2Desc">Sweet Omija & barley tea</p>
+                </div>
+                <div class="bg-white p-3 rounded-2xl border-2 border-cocoa shadow-sticker-sm text-center">
+                    <div class="w-10 h-10 mx-auto mb-1.5 rounded-2xl bg-butterLight border border-cocoa/30 flex items-center justify-center text-xl">🎀</div>
+                    <h3 class="text-xs font-bold text-cocoa mb-0.5" data-i18n="hl3Title">Safe Gift Box</h3>
+                    <p class="text-[11px] text-cocoaLight leading-tight" data-i18n="hl3Desc">Flight-ready ribbon box</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cute Wavy Divider -->
+        <div class="px-5 flex items-center justify-center gap-2 text-strawberry/60 text-xs select-none">
+            <span>• • • ♡ • • •</span>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 2. MINIATURE COLLECTION (귀여운 서울 미니어처 도안)         -->
+        <!-- ========================================================= -->
+        <section id="collection" class="px-5 py-7">
+            <div class="flex items-end justify-between mb-4">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-lavenderLight border border-cocoa text-[11px] font-bold text-cocoa mb-1" data-i18n="colTag">✨ Plaster Cuties</span>
+                    <h2 class="text-2xl font-bold text-cocoa" data-i18n="colTitle">Pick Your Miniature</h2>
+                </div>
+                <span class="text-xs font-bold text-strawberryDark animate-pulse" data-i18n="colHint">Tap a cutie! 👆</span>
+            </div>
+
+            <!-- Pastel Category Filter Pills -->
+            <div class="flex gap-2 mb-5 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+                <button onclick="filterMiniatures('all')" data-cat="all" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-bold bg-cocoa text-white border-2 border-cocoa shadow-sticker-sm transition">All (4) 🌈</button>
+                <button onclick="filterMiniatures('palace')" data-cat="palace" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border-2 border-cocoa/25 text-cocoa hover:border-cocoa transition">🏯 Palaces</button>
+                <button onclick="filterMiniatures('landmark')" data-cat="landmark" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border-2 border-cocoa/25 text-cocoa hover:border-cocoa transition">🗼 Landmarks</button>
+                <button onclick="filterMiniatures('heritage')" data-cat="heritage" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border-2 border-cocoa/25 text-cocoa hover:border-cocoa transition">🦁 Heritage</button>
+            </div>
+
+            <!-- 2-Column Kawaii Miniature Grid -->
+            <div id="miniature-grid" class="grid grid-cols-2 gap-3.5">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- Cute Wavy Divider -->
+        <div class="px-5 flex items-center justify-center gap-2 text-butter text-xs select-none">
+            <span>• • • ★ • • •</span>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 3. EXPERIENCE PROCESS (귀여운 4단계 체험 과정)              -->
+        <!-- ========================================================= -->
+        <section id="process" class="px-5 py-7">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-mintLight border border-cocoa text-[11px] font-bold text-cocoa mb-1" data-i18n="procTag">⏰ 90-Minute Fun</span>
+            <h2 class="text-2xl font-bold text-cocoa mb-1.5" data-i18n="procTitle">How It Works</h2>
+            <p class="text-xs text-cocoaLight mb-5" data-i18n="procSub">Tap each cute step to see what we'll do together!</p>
+
+            <!-- Cute Numbered Pill Accordion Steps -->
+            <div class="space-y-3" id="process-steps">
+                <!-- Step 1 -->
+                <div class="process-card bg-white rounded-3xl border-2 border-cocoa shadow-sticker-sm overflow-hidden transition-all" onclick="toggleProcessStep(1)">
+                    <div class="p-3.5 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-strawberry border-2 border-cocoa text-white font-bold text-base flex items-center justify-center shrink-0">1</div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="text-sm font-bold text-cocoa" data-i18n="step1Title">Welcome Tea & Pick Cutie</h3>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-strawberryLight text-cocoa border border-cocoa/20">15m</span>
+                                </div>
+                                <p class="text-xs text-cocoaLight mt-0.5" data-i18n="step1Short">Sip sweet Korean tea & adopt a sculpture</p>
+                            </div>
+                        </div>
+                        <span id="chevron-1" class="w-7 h-7 rounded-full bg-creamSoft border border-cocoa/20 flex items-center justify-center text-xs transform rotate-180 transition-transform">▼</span>
+                    </div>
+                    <div id="step-body-1" class="px-4 pb-4 pt-2 text-xs text-cocoaLight bg-strawberryLight/30 border-t-2 border-dashed border-cocoa/15 leading-relaxed">
+                        <p data-i18n="step1Desc">Step into our cozy Bukchon studio! Enjoy a complimentary cup of pink Omija berry tea or iced barley tea while choosing your favorite hand-cast Seoul plaster friend.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-card bg-white rounded-3xl border-2 border-cocoa shadow-sticker-sm overflow-hidden transition-all" onclick="toggleProcessStep(2)">
+                    <div class="p-3.5 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-butter border-2 border-cocoa text-cocoa font-bold text-base flex items-center justify-center shrink-0">2</div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="text-sm font-bold text-cocoa" data-i18n="step2Title">Mix Pastel & Royal Colors</h3>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-butterLight text-cocoa border border-cocoa/20">15m</span>
+                                </div>
+                                <p class="text-xs text-cocoaLight mt-0.5" data-i18n="step2Short">Create your dream color palette</p>
+                            </div>
+                        </div>
+                        <span id="chevron-2" class="w-7 h-7 rounded-full bg-creamSoft border border-cocoa/20 flex items-center justify-center text-xs transition-transform">▼</span>
+                    </div>
+                    <div id="step-body-2" class="hidden px-4 pb-4 pt-2 text-xs text-cocoaLight bg-butterLight/40 border-t-2 border-dashed border-cocoa/15 leading-relaxed">
+                        <p data-i18n="step2Desc">Play with over 30 creamy gouache & acrylic paints! Go classic with royal palace colors or mix dreamy strawberry milk, buttercream, and mint pastels on a flower-shaped palette.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-card bg-white rounded-3xl border-2 border-cocoa shadow-sticker-sm overflow-hidden transition-all" onclick="toggleProcessStep(3)">
+                    <div class="p-3.5 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-mint border-2 border-cocoa text-cocoa font-bold text-base flex items-center justify-center shrink-0">3</div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="text-sm font-bold text-cocoa" data-i18n="step3Title">Cozy Painting & Blush Details</h3>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mintLight text-cocoa border border-cocoa/20">45m</span>
+                                </div>
+                                <p class="text-xs text-cocoaLight mt-0.5" data-i18n="step3Short">Relax with soft K-indie tunes & tiny brushes</p>
+                            </div>
+                        </div>
+                        <span id="chevron-3" class="w-7 h-7 rounded-full bg-creamSoft border border-cocoa/20 flex items-center justify-center text-xs transition-transform">▼</span>
+                    </div>
+                    <div id="step-body-3" class="hidden px-4 pb-4 pt-2 text-xs text-cocoaLight bg-mintLight/40 border-t-2 border-dashed border-cocoa/15 leading-relaxed">
+                        <p data-i18n="step3Desc">Our friendly English-speaking artist guides you step-by-step—from base coats to cute tiny dots, gold leaf sparkles, and rosy cheeks. No art experience needed at all!</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-card bg-white rounded-3xl border-2 border-cocoa shadow-sticker-sm overflow-hidden transition-all" onclick="toggleProcessStep(4)">
+                    <div class="p-3.5 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-lavender border-2 border-cocoa text-cocoa font-bold text-base flex items-center justify-center shrink-0">4</div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="text-sm font-bold text-cocoa" data-i18n="step4Title">Glossy Coat & Ribbon Box</h3>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-lavenderLight text-cocoa border border-cocoa/20">15m</span>
+                                </div>
+                                <p class="text-xs text-cocoaLight mt-0.5" data-i18n="step4Short">Photo booth time + safe gift wrapping</p>
+                            </div>
+                        </div>
+                        <span id="chevron-4" class="w-7 h-7 rounded-full bg-creamSoft border border-cocoa/20 flex items-center justify-center text-xs transition-transform">▼</span>
+                    </div>
+                    <div id="step-body-4" class="hidden px-4 pb-4 pt-2 text-xs text-cocoaLight bg-lavenderLight/40 border-t-2 border-dashed border-cocoa/15 leading-relaxed">
+                        <p data-i18n="step4Desc">We seal your cutie with a protective matte or glossy coat, take Polaroid-style pics at our cute Hanok window display, and tuck it safely into a cushioned TINT SEOUL gift box.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cute Wavy Divider -->
+        <div class="px-5 flex items-center justify-center gap-2 text-lavender text-xs select-none">
+            <span>• • • 🎀 • • •</span>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 4. BOOKING INFORMATION (결제 없는 간편 예약)               -->
+        <!-- ========================================================= -->
+        <section id="booking" class="px-5 py-7">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-strawberryLight border border-cocoa text-[11px] font-bold text-strawberryDark mb-1" data-i18n="bookTag">💌 Free Seat Hold</span>
+            <h2 class="text-2xl font-bold text-cocoa mb-1.5" data-i18n="bookTitle">Reserve Your Spot!</h2>
+            <p class="text-xs text-cocoaLight mb-5" data-i18n="bookSub">Zero online payment! Save your spot in 10 seconds and pay easily when you visit our studio.</p>
+
+            <!-- Cute Price Sticker Ticket -->
+            <div class="bg-butterLight rounded-3xl p-4 border-2 border-cocoa shadow-sticker-sm mb-6 flex items-center justify-between">
+                <div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-2xl font-bold text-cocoa">$45 USD</span>
+                        <span class="text-xs font-bold text-cocoaLight">/ ₩60,000</span>
+                    </div>
+                    <p class="text-[11px] font-bold text-cocoaLight mt-0.5" data-i18n="priceIncludes">All materials + K-Tea + Ribbon Gift Box included!</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-2xl bg-white border-2 border-cocoa text-cocoa text-[11px] font-bold text-center leading-tight rotate-2">
+                    Pay at Studio<br>✨ $0 Today
+                </span>
+            </div>
+
+            <!-- Interactive Booking Form -->
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                
+                <!-- 1. Select Miniature Design -->
+                <div>
+                    <label class="block text-xs font-bold text-cocoa mb-2" data-i18n="lblMiniature">1. Choose Your Plaster Cutie 🧸</label>
+                    <select id="booking-miniature" class="w-full p-3.5 rounded-2xl bg-white border-2 border-cocoa shadow-sticker-sm text-sm font-bold text-cocoa focus:outline-none focus:bg-strawberryLight/20 transition">
+                        <option value="Cute N Seoul Tower (Namsan)">🗼 Cute N Seoul Tower (Namsan)</option>
+                        <option value="Chibi Gyeongbokgung Palace">🏯 Chibi Gyeongbokgung Palace</option>
+                        <option value="Kawaii Baby Haetae Lion">🦁 Kawaii Baby Haetae Lion</option>
+                        <option value="Cozy Bukchon Hanok & Moon Jar">🌙 Cozy Bukchon Hanok & Moon Jar</option>
+                    </select>
+                </div>
+
+                <!-- 2. Select Date Pills -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="block text-xs font-bold text-cocoa" data-i18n="lblDate">2. Pick a Date 📅</label>
+                        <span id="selected-date-display" class="text-xs font-bold text-strawberryDark bg-strawberryLight px-2.5 py-0.5 rounded-full border border-cocoa/30">Tomorrow</span>
+                    </div>
+                    <div id="date-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1.5">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- 3. Select Time Slot -->
+                <div>
+                    <label class="block text-xs font-bold text-cocoa mb-2" data-i18n="lblTime">3. Pick Session Time ⏰</label>
+                    <div class="grid grid-cols-3 gap-2.5" id="time-slots">
+                        <button type="button" onclick="selectTimeSlot(this, '10:30 AM')" class="time-btn active p-3 rounded-2xl border-2 border-cocoa bg-strawberry text-white shadow-sticker-sm text-center transition">
+                            <span class="block text-xs font-bold">10:30 AM</span>
+                            <span class="block text-[10px] font-bold opacity-95 mt-0.5">4 spots left</span>
+                        </button>
+                        <button type="button" onclick="selectTimeSlot(this, '02:00 PM')" class="time-btn p-3 rounded-2xl border-2 border-cocoa/30 bg-white text-cocoa text-center hover:border-cocoa transition">
+                            <span class="block text-xs font-bold">02:00 PM</span>
+                            <span class="block text-[10px] text-strawberryDark font-bold mt-0.5">2 spots left!</span>
+                        </button>
+                        <button type="button" onclick="selectTimeSlot(this, '05:00 PM')" class="time-btn p-3 rounded-2xl border-2 border-cocoa/30 bg-white text-cocoa text-center hover:border-cocoa transition">
+                            <span class="block text-xs font-bold">05:00 PM</span>
+                            <span class="block text-[10px] text-emerald-600 font-bold mt-0.5">5 spots left</span>
+                        </button>
+                    </div>
+                    <input type="hidden" id="booking-time" value="10:30 AM">
+                </div>
+
+                <!-- 4. Guest Counter -->
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-cocoa shadow-sticker-sm flex items-center justify-between">
+                    <div>
+                        <span class="block text-xs font-bold text-cocoa" data-i18n="lblGuests">4. How Many Friends? 👯‍♀️</span>
+                        <span class="text-[11px] text-cocoaLight">Cozy small group (Max 6)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="updateGuests(-1)" class="w-9 h-9 rounded-full bg-creamSoft border-2 border-cocoa hover:bg-butterLight font-bold text-cocoa flex items-center justify-center transition active:scale-95">−</button>
+                        <span id="guest-count" class="w-5 text-center font-bold text-base text-cocoa">1</span>
+                        <button type="button" onclick="updateGuests(1)" class="w-9 h-9 rounded-full bg-creamSoft border-2 border-cocoa hover:bg-butterLight font-bold text-cocoa flex items-center justify-center transition active:scale-95">+</button>
+                    </div>
+                </div>
+
+                <!-- 5. Guest Contact Info + Auto-fill Sample Tourist -->
+                <div class="space-y-3 pt-1">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-cocoa" data-i18n="lblContact">5. Your Info ✏️</label>
+                        <button type="button" onclick="fillSampleGuest()" class="px-2.5 py-1 rounded-full bg-lavenderLight border border-cocoa text-[11px] font-bold text-cocoa hover:bg-lavender/50 transition">
+                            ✨ Auto-fill Sample Tourist
+                        </button>
+                    </div>
+                    <input type="text" id="guest-name" required placeholder="Your Cute Name (e.g., Lily Kim)" class="w-full p-3.5 rounded-2xl bg-white border-2 border-cocoa/40 focus:border-cocoa text-sm font-semibold focus:outline-none">
+                    <input type="text" id="guest-contact" required placeholder="Email or Instagram / WhatsApp" class="w-full p-3.5 rounded-2xl bg-white border-2 border-cocoa/40 focus:border-cocoa text-sm font-semibold focus:outline-none">
+                </div>
+
+                <!-- Submit CTA Button -->
+                <div class="pt-2">
+                    <div class="flex items-center justify-between text-xs font-bold text-cocoaLight mb-3 px-1">
+                        <span>Pay at Studio (<span id="summary-guests">1</span> guest):</span>
+                        <span class="text-sm text-cocoa" id="total-price">$45 USD (₩60,000)</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-strawberry hover:bg-strawberryDark active:translate-y-1 text-white border-2 border-cocoa shadow-sticker font-bold text-base transition flex items-center justify-center gap-2">
+                        <span data-i18n="btnReserve">Reserve My Spot (No Payment!)</span>
+                        <span>💖</span>
+                    </button>
+                    <p class="text-center text-[11px] text-cocoaLight mt-2.5 font-medium">
+                        No credit card needed · Free reschedule anytime 🌸
+                    </p>
+                </div>
+            </form>
+
+            <!-- Cute Studio Address Card -->
+            <div class="mt-8 p-4 rounded-3xl bg-creamSoft border-2 border-dashed border-cocoa/40 text-xs space-y-1.5">
+                <div class="font-bold text-cocoa flex items-center gap-1.5 text-sm">
+                    <span>🏡</span> TINT SEOUL Bukchon Studio
+                </div>
+                <p class="text-cocoaLight">24-7 Bukchon-ro 5-gil, Jongno-gu, Seoul (3 min walk from Anguk Stn. Exit 2)</p>
+                <p class="text-cocoaLight font-bold">Open Tue–Sun · 10:00 AM – 7:00 PM · English OK! 🇺🇸🇰🇷</p>
+            </div>
+        </section>
+
+        <!-- Bottom Sticky Quick CTA Bar -->
+        <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-creamMilk/95 backdrop-blur-md border-t-2 border-cocoa/15 px-5 py-3 flex items-center justify-between z-30">
+            <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-strawberryDark">1-Day Cute Class</span>
+                <span class="text-base font-bold text-cocoa">$45 <span class="text-xs font-semibold text-cocoaLight">/ person</span></span>
+            </div>
+            <a href="#booking" class="px-5 py-2.5 rounded-2xl bg-butter hover:bg-amber-300 text-cocoa border-2 border-cocoa shadow-sticker-sm text-xs font-bold transition active:translate-y-0.5" data-i18n="stickyCta">
+                Save My Spot ✨
+            </a>
+        </div>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: MINIATURE DETAIL POPUP (PICK THIS CUTIE)         -->
+    <!-- ========================================================= -->
+    <div id="miniature-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-cocoa/40 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-creamMilk w-full max-w-[480px] rounded-t-[32px] sm:rounded-[32px] border-t-2 sm:border-2 border-cocoa p-6 shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <span id="modal-category-badge" class="px-3 py-1 rounded-full bg-lavenderLight border border-cocoa text-cocoa text-xs font-bold">Landmark</span>
+                <button onclick="closeMiniatureModal()" class="w-9 h-9 rounded-full bg-creamSoft border-2 border-cocoa flex items-center justify-center text-cocoa font-bold hover:bg-strawberryLight">✕</button>
+            </div>
+
+            <!-- Cute Illustration Frame -->
+            <div id="modal-svg-container" class="w-full h-44 rounded-3xl bg-gradient-to-b from-creamSoft to-white border-2 border-cocoa shadow-sticker-sm flex items-center justify-center mb-4 p-4">
+                <!-- SVG injected via JS -->
+            </div>
+
+            <div class="flex items-baseline justify-between mb-1">
+                <h3 id="modal-title" class="text-2xl font-bold text-cocoa">Cute N Seoul Tower</h3>
+                <span id="modal-kr-title" class="text-sm text-strawberryDark font-bold">귀요미 남산타워</span>
+            </div>
+
+            <div class="flex gap-3 text-xs font-bold text-cocoaLight mb-3">
+                <span id="modal-size">📏 14cm × 6cm</span>
+                <span>•</span>
+                <span id="modal-difficulty">🌟 Super Easy!</span>
+            </div>
+
+            <p id="modal-story" class="text-xs text-cocoaLight leading-relaxed mb-5 font-medium">
+                Story description here.
+            </p>
+
+            <!-- Recommended Pastel & Traditional Paint Swatches -->
+            <div class="mb-6">
+                <span class="block text-xs font-bold text-cocoa mb-2">🎨 Recommended Pastel & K-Palette</span>
+                <div id="modal-palette" class="grid grid-cols-4 gap-2">
+                    <!-- Swatches rendered via JS -->
+                </div>
+            </div>
+
+            <button onclick="selectMiniatureForBooking()" class="w-full py-4 rounded-2xl bg-strawberry hover:bg-strawberryDark text-white border-2 border-cocoa shadow-sticker font-bold text-sm transition flex items-center justify-center gap-2 active:translate-y-0.5">
+                <span>Pick This Cutie & Reserve!</span>
+                <span>💖</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: CELEBRATORY BOOKING CONFIRMATION (#TS-CUTE)      -->
+    <!-- ========================================================= -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/50 backdrop-blur-xs p-4">
+        <div class="bg-creamMilk w-full max-w-[420px] rounded-[32px] border-2 border-cocoa p-6 shadow-2xl text-center relative overflow-hidden">
+            <!-- Pastel Rainbow Top Bar -->
+            <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-strawberry via-butter to-mint border-b-2 border-cocoa"></div>
+
+            <div class="w-16 h-16 mx-auto mt-3 mb-3 rounded-full bg-mintLight border-2 border-cocoa shadow-sticker-sm flex items-center justify-center text-3xl animate-bounce">
+                🥳
+            </div>
+
+            <span class="inline-block px-3.5 py-1 rounded-full bg-butterLight border-2 border-cocoa text-cocoa text-xs font-bold mb-2" id="conf-ref">
+                #TS-CUTE-104
+            </span>
+            <h3 class="text-2xl font-bold text-cocoa mb-1">Yay! Spot Reserved! 💖</h3>
+            <p class="text-xs text-cocoaLight mb-5 font-medium">Can't wait to paint with you in Bukchon! Remember, $0 charged today.</p>
+
+            <!-- Cute Ticket Box -->
+            <div class="bg-white rounded-3xl p-4 border-2 border-cocoa shadow-sticker-sm text-left text-xs space-y-2.5 mb-5">
+                <div class="flex justify-between">
+                    <span class="text-cocoaLight font-bold">Guest</span>
+                    <span class="font-bold text-cocoa" id="conf-name">Lily Kim</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-cocoaLight font-bold">Plaster Cutie</span>
+                    <span class="font-bold text-cocoa text-right max-w-[60%]" id="conf-miniature">Cute N Seoul Tower</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-cocoaLight font-bold">Date & Time</span>
+                    <span class="font-bold text-strawberryDark" id="conf-datetime">Nov 26 · 10:30 AM</span>
+                </div>
+                <div class="flex justify-between border-t-2 border-dashed border-cocoa/15 pt-2">
+                    <span class="text-cocoaLight font-bold">Pay at Studio</span>
+                    <span class="font-bold text-cocoa" id="conf-price">$45 USD (1 Guest)</span>
+                </div>
+            </div>
+
+            <div class="flex gap-2.5">
+                <button onclick="closeConfirmationModal()" class="flex-1 py-3 rounded-2xl bg-butter border-2 border-cocoa shadow-sticker-sm text-cocoa text-xs font-bold hover:bg-amber-300 transition">
+                    Yay, Got It! ✨
+                </button>
+                <button onclick="closeConfirmationModal(); openMyBookingsModal();" class="flex-1 py-3 rounded-2xl bg-white border-2 border-cocoa shadow-sticker-sm text-cocoa text-xs font-bold hover:bg-strawberryLight transition">
+                    My Passes 🎟️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: MY BOOKINGS DRAWER                               -->
+    <!-- ========================================================= -->
+    <div id="my-bookings-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-cocoa/40 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-creamMilk w-full max-w-[480px] rounded-t-[32px] sm:rounded-[32px] border-t-2 sm:border-2 border-cocoa p-6 shadow-2xl max-h-[80vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-cocoa">🎟️ My Cute Passes</h3>
+                <button onclick="closeMyBookingsModal()" class="w-9 h-9 rounded-full bg-creamSoft border-2 border-cocoa flex items-center justify-center text-cocoa font-bold">✕</button>
+            </div>
+            <div id="bookings-list-container" class="space-y-3">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT: KAWAII DATA, CONFETTI & INTERACTIVITY         -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. Adorable Kawaii Seoul Miniatures Data
+        const miniaturesData = [
+            {
+                id: 'namsan',
+                category: 'landmark',
+                badge: '🗼 Landmark',
+                title: 'Cute N Seoul Tower',
+                krTitle: '귀요미 남산 N서울타워',
+                bookingValue: 'Cute N Seoul Tower (Namsan)',
+                size: '14cm × 6cm',
+                difficulty: 'Super Easy!',
+                story: 'Our chubby Namsan Tower comes with fluffy little clouds! Paint it in strawberry pink sunset tones or dreamy cotton-candy pastels.',
+                palette: [
+                    { name: 'Berry Pink', hex: '#FF8FA3' },
+                    { name: 'Butter Cream', hex: '#FFD166' },
+                    { name: 'Cloud White', hex: '#FFFDF9' },
+                    { name: 'Mint Hill', hex: '#80ED99' }
+                ],
+                svg: `<svg viewBox="0 0 130 110" class="w-28 h-24">
+                        <path d="M18 76 Q13 76 13 70 Q13 64 20 64 Q24 58 31 60 Q36 60 37 66 Q42 67 41 72 Q41 76 35 76 Z" fill="#FFFFFF" stroke="#4A3B32" stroke-width="2.2"/>
+                        <path d="M32 96 Q65 76 98 96 Z" fill="#80ED99" stroke="#4A3B32" stroke-width="2.4"/>
+                        <rect x="57" y="42" width="16" height="46" rx="5" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.4"/>
+                        <rect x="44" y="28" width="42" height="18" rx="9" fill="#FF8FA3" stroke="#4A3B32" stroke-width="2.4"/>
+                        <circle cx="58" cy="36" r="2" fill="#4A3B32"/>
+                        <circle cx="72" cy="36" r="2" fill="#4A3B32"/>
+                        <ellipse cx="53" cy="39" rx="3" ry="1.6" fill="#FF4D6D" opacity="0.7"/>
+                        <ellipse cx="77" cy="39" rx="3" ry="1.6" fill="#FF4D6D" opacity="0.7"/>
+                        <path d="M63 38 Q65 41 67 38" stroke="#4A3B32" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <line x1="65" y1="12" x2="65" y2="28" stroke="#4A3B32" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="65" cy="11" r="4" fill="#FFD166" stroke="#4A3B32" stroke-width="2"/>
+                      </svg>`
+            },
+            {
+                id: 'gyeongbokgung',
+                category: 'palace',
+                badge: '🏯 Palace',
+                title: 'Chibi Gyeongbokgung',
+                krTitle: '꼬마 경복궁 근정전',
+                bookingValue: 'Chibi Gyeongbokgung Palace',
+                size: '11cm × 8cm',
+                difficulty: 'Fun & Cozy',
+                story: 'A squished, adorable version of Joseon’s grand royal palace! Decorate its curved eaves with royal Dancheong colors or pastel macarons.',
+                palette: [
+                    { name: 'Dancheong Coral', hex: '#FF758F' },
+                    { name: 'Jade Mint', hex: '#7AE582' },
+                    { name: 'Royal Gold', hex: '#FFD166' },
+                    { name: 'Milk Cream', hex: '#FFFDF9' }
+                ],
+                svg: `<svg viewBox="0 0 130 110" class="w-28 h-24">
+                        <rect x="20" y="88" width="90" height="9" rx="4.5" fill="#FFD166" stroke="#4A3B32" stroke-width="2.4"/>
+                        <rect x="30" y="66" width="70" height="22" rx="4" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.4"/>
+                        <path d="M18 66 Q65 54 112 66 L100 52 Q65 44 30 52 Z" fill="#7AE582" stroke="#4A3B32" stroke-width="2.4" stroke-linejoin="round"/>
+                        <rect x="40" y="38" width="50" height="15" rx="3" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.4"/>
+                        <path d="M28 38 Q65 26 102 38 L88 24 Q65 16 42 24 Z" fill="#FF8FA3" stroke="#4A3B32" stroke-width="2.4" stroke-linejoin="round"/>
+                        <circle cx="58" cy="76" r="2" fill="#4A3B32"/>
+                        <circle cx="72" cy="76" r="2" fill="#4A3B32"/>
+                        <ellipse cx="53" cy="79" rx="3" ry="1.6" fill="#FF8FA3"/>
+                        <ellipse cx="77" cy="79" rx="3" ry="1.6" fill="#FF8FA3"/>
+                        <path d="M63 78 Q65 81 67 78" stroke="#4A3B32" stroke-width="2" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'haetae',
+                category: 'heritage',
+                badge: '🦁 Heritage',
+                title: 'Kawaii Baby Haetae',
+                krTitle: '아기 해태 수호신',
+                bookingValue: 'Kawaii Baby Haetae Lion',
+                size: '9cm × 7cm',
+                difficulty: 'Fun & Cozy',
+                story: 'Seoul’s mythical guardian lion turned into a chubby baby cub! Dot its curly mane curls with lavender, butter yellow, and mint.',
+                palette: [
+                    { name: 'Soft Lavender', hex: '#CDB4DB' },
+                    { name: 'Peach Blush', hex: '#FFAFCC' },
+                    { name: 'Butter Bell', hex: '#FFD166' },
+                    { name: 'Porcelain', hex: '#FFFDF9' }
+                ],
+                svg: `<svg viewBox="0 0 130 110" class="w-28 h-24">
+                        <rect x="32" y="88" width="66" height="9" rx="4.5" fill="#CDB4DB" stroke="#4A3B32" stroke-width="2.4"/>
+                        <path d="M42 88 C38 66, 46 52, 65 52 C84 52, 92 66, 88 88 Z" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.4"/>
+                        <circle cx="65" cy="70" r="5" fill="#FFD166" stroke="#4A3B32" stroke-width="2"/>
+                        <circle cx="65" cy="40" r="20" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.4"/>
+                        <circle cx="45" cy="34" r="6" fill="#CDB4DB" stroke="#4A3B32" stroke-width="2.2"/>
+                        <circle cx="85" cy="34" r="6" fill="#CDB4DB" stroke="#4A3B32" stroke-width="2.2"/>
+                        <circle cx="58" cy="39" r="2.3" fill="#4A3B32"/>
+                        <circle cx="72" cy="39" r="2.3" fill="#4A3B32"/>
+                        <ellipse cx="52" cy="43" rx="3.5" ry="2" fill="#FF8FA3"/>
+                        <ellipse cx="78" cy="43" rx="3.5" ry="2" fill="#FF8FA3"/>
+                        <path d="M61 44 Q65 48 69 44" stroke="#4A3B32" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'hanok',
+                category: 'palace',
+                badge: '🌙 Cozy Folk',
+                title: 'Bukchon Hanok & Moon Jar',
+                krTitle: '북촌 한옥 & 달항아리',
+                bookingValue: 'Cozy Bukchon Hanok & Moon Jar',
+                size: '10cm × 8cm',
+                difficulty: 'Super Easy!',
+                story: 'A tiny tiled Bukchon cottage sitting next to a smiling Korean Moon Jar (Dalhangari) that brings good luck and sweet wishes.',
+                palette: [
+                    { name: 'Lavender Roof', hex: '#CDB4DB' },
+                    { name: 'Moon Cream', hex: '#FFFDF9' },
+                    { name: 'Baby Sky', hex: '#A2D2FF' },
+                    { name: 'Strawberry', hex: '#FF8FA3' }
+                ],
+                svg: `<svg viewBox="0 0 130 110" class="w-28 h-24">
+                        <rect x="18" y="88" width="94" height="9" rx="4.5" fill="#A2D2FF" stroke="#4A3B32" stroke-width="2.4"/>
+                        <rect x="26" y="56" width="46" height="32" rx="4" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.4"/>
+                        <path d="M18 56 Q49 42 80 56 L70 40 Q49 32 28 40 Z" fill="#CDB4DB" stroke="#4A3B32" stroke-width="2.4" stroke-linejoin="round"/>
+                        <ellipse cx="90" cy="71" rx="16" ry="17" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.4"/>
+                        <rect x="83" y="52" width="14" height="4" rx="2" fill="#FFD166" stroke="#4A3B32" stroke-width="2"/>
+                        <circle cx="85" cy="70" r="2" fill="#4A3B32"/>
+                        <circle cx="95" cy="70" r="2" fill="#4A3B32"/>
+                        <ellipse cx="81" cy="73" rx="2.8" ry="1.5" fill="#FF8FA3"/>
+                        <ellipse cx="99" cy="73" rx="2.8" ry="1.5" fill="#FF8FA3"/>
+                        <path d="M88 73 Q90 76 92 73" stroke="#4A3B32" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            }
+        ];
+
+        // State Variables
+        let currentLang = 'en';
+        let activeMiniatureModalItem = null;
+        let guestCount = 1;
+        let selectedDateStr = '';
+        let myBookings = [];
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMiniatureCards('all');
+            generateUpcomingDates();
+        });
+
+        // 2. Render Kawaii Miniature Cards
+        function renderMiniatureCards(category) {
+            const grid = document.getElementById('miniature-grid');
+            const filtered = category === 'all' 
+                ? miniaturesData 
+                : miniaturesData.filter(m => m.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="openMiniatureModal('${item.id}')" class="group bg-white rounded-3xl p-3.5 border-2 border-cocoa shadow-sticker-sm hover:-translate-y-1 transition cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-creamSoft border border-cocoa/30 text-cocoa">${item.badge}</span>
+                            <span class="text-[10px] font-bold text-strawberryDark">${item.difficulty}</span>
+                        </div>
+                        <div class="h-28 rounded-2xl bg-gradient-to-b from-creamSoft to-strawberryLight/25 border border-cocoa/15 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                            ${item.svg}
+                        </div>
+                        <h3 class="font-bold text-xs text-cocoa leading-snug">${item.title}</h3>
+                        <p class="text-[11px] font-bold text-cocoaLight mt-0.5">${item.krTitle}</p>
+                    </div>
+                    <div class="mt-3 pt-2 border-t-2 border-dashed border-cocoa/15 flex items-center justify-between text-[11px] font-bold text-strawberryDark">
+                        <span>See Colors 🎨</span>
+                        <span>→</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMiniatures(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'filter-btn active px-4 py-1.5 rounded-full text-xs font-bold bg-cocoa text-white border-2 border-cocoa shadow-sticker-sm transition';
+                } else {
+                    btn.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border-2 border-cocoa/25 text-cocoa hover:border-cocoa transition';
+                }
+            });
+            renderMiniatureCards(category);
+        }
+
+        // 3. Miniature Detail Modal
+        function openMiniatureModal(id) {
+            const item = miniaturesData.find(m => m.id === id);
+            if (!item) return;
+            activeMiniatureModalItem = item;
+
+            document.getElementById('modal-category-badge').textContent = item.badge;
+            document.getElementById('modal-svg-container').innerHTML = item.svg;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-kr-title').textContent = item.krTitle;
+            document.getElementById('modal-size').textContent = `📏 ${item.size}`;
+            document.getElementById('modal-difficulty').textContent = `🌟 ${item.difficulty}`;
+            document.getElementById('modal-story').textContent = item.story;
+
+            document.getElementById('modal-palette').innerHTML = item.palette.map(p => `
+                <div class="bg-white p-2 rounded-2xl border-2 border-cocoa/20 text-center">
+                    <span class="block w-7 h-7 rounded-full mx-auto mb-1 border-2 border-cocoa shadow-xs" style="background-color: ${p.hex}"></span>
+                    <span class="block text-[10px] font-bold text-cocoa leading-tight">${p.name}</span>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('miniature-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMiniatureModal() {
+            const modal = document.getElementById('miniature-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectMiniatureForBooking() {
+            if (activeMiniatureModalItem) {
+                document.getElementById('booking-miniature').value = activeMiniatureModalItem.bookingValue;
+            }
+            closeMiniatureModal();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 4. Experience Process Accordion
+        function toggleProcessStep(stepNum) {
+            for (let i = 1; i <= 4; i++) {
+                const body = document.getElementById(`step-body-${i}`);
+                const chevron = document.getElementById(`chevron-${i}`);
+                if (i === stepNum) {
+                    const isHidden = body.classList.contains('hidden');
+                    body.classList.toggle('hidden', !isHidden);
+                    chevron.classList.toggle('rotate-180', isHidden);
+                } else {
+                    body.classList.add('hidden');
+                    chevron.classList.remove('rotate-180');
+                }
+            }
+        }
+
+        // 5. Booking Date Pills
+        function generateUpcomingDates() {
+            const container = document.getElementById('date-pills');
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            
+            let html = '';
+            for (let i = 1; i <= 6; i++) {
+                const d = new Date();
+                d.setDate(d.getDate() + i);
+                const dayName = days[d.getDay()];
+                const monthName = months[d.getMonth()];
+                const dateNum = d.getDate();
+                const fullLabel = `${monthName} ${dateNum} (${dayName})`;
+                
+                if (i === 1) selectedDateStr = fullLabel;
+
+                html += `
+                    <button type="button" onclick="selectDatePill(this, '${fullLabel}')" 
+                        class="date-pill shrink-0 px-3.5 py-2.5 rounded-2xl border-2 text-center transition ${i === 1 ? 'border-cocoa bg-butter text-cocoa shadow-sticker-sm' : 'border-cocoa/25 bg-white text-cocoa hover:border-cocoa'}">
+                        <span class="block text-[10px] font-bold uppercase opacity-75">${dayName}</span>
+                        <span class="block text-xs font-bold mt-0.5">${monthName} ${dateNum}</span>
+                    </button>
+                `;
+            }
+            container.innerHTML = html;
+            document.getElementById('selected-date-display').textContent = selectedDateStr;
+        }
+
+        function selectDatePill(btn, label) {
+            selectedDateStr = label;
+            document.getElementById('selected-date-display').textContent = label;
+            document.querySelectorAll('.date-pill').forEach(p => {
+                p.className = 'date-pill shrink-0 px-3.5 py-2.5 rounded-2xl border-2 border-cocoa/25 bg-white text-cocoa text-center hover:border-cocoa transition';
+            });
+            btn.className = 'date-pill shrink-0 px-3.5 py-2.5 rounded-2xl border-2 border-cocoa bg-butter text-cocoa shadow-sticker-sm text-center transition';
+        }
+
+        function selectTimeSlot(btn, timeStr) {
+            document.getElementById('booking-time').value = timeStr;
+            document.querySelectorAll('.time-btn').forEach(b => {
+                b.className = 'time-btn p-3 rounded-2xl border-2 border-cocoa/30 bg-white text-cocoa text-center hover:border-cocoa transition';
+            });
+            btn.className = 'time-btn active p-3 rounded-2xl border-2 border-cocoa bg-strawberry text-white shadow-sticker-sm text-center transition';
+        }
+
+        function updateGuests(delta) {
+            guestCount = Math.min(6, Math.max(1, guestCount + delta));
+            document.getElementById('guest-count').textContent = guestCount;
+            document.getElementById('summary-guests').textContent = guestCount;
+            const usd = guestCount * 45;
+            const krw = (guestCount * 60000).toLocaleString();
+            document.getElementById('total-price').textContent = `$${usd} USD (₩${krw})`;
+        }
+
+        function fillSampleGuest() {
+            document.getElementById('guest-name').value = 'Lily Kim';
+            document.getElementById('guest-contact').value = '@lily.in.seoul / lily@mail.com';
+        }
+
+        // 6. Cute Confetti Burst Effect
+        function launchCuteConfetti() {
+            const emojis = ['💖', '✨', '🌸', '🎨', '🎀', '⭐', '🍓'];
+            for (let i = 0; i < 24; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece text-xl';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = `${15 + Math.random() * 70}vw`;
+                el.style.top = `${45 + Math.random() * 35}vh`;
+                el.style.animationDelay = `${Math.random() * 0.25}s`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1500);
+            }
+        }
+
+        // 7. Instant No-Payment Reservation Submission (#TS-CUTE)
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const miniature = document.getElementById('booking-miniature').value;
+            const time = document.getElementById('booking-time').value;
+            const name = document.getElementById('guest-name').value.trim();
+            const contact = document.getElementById('guest-contact').value.trim();
+            const refCode = `#TS-CUTE-${Math.floor(100 + Math.random() * 899)}`;
+            const priceText = `$${guestCount * 45} USD (${guestCount} ${guestCount > 1 ? 'Guests' : 'Guest'})`;
+
+            const newBooking = {
+                ref: refCode,
+                name,
+                contact,
+                miniature,
+                datetime: `${selectedDateStr} · ${time}`,
+                priceText
+            };
+
+            myBookings.unshift(newBooking);
+            updateBookingBadge();
+            launchCuteConfetti();
+
+            document.getElementById('conf-ref').textContent = refCode;
+            document.getElementById('conf-name').textContent = name;
+            document.getElementById('conf-miniature').textContent = miniature;
+            document.getElementById('conf-datetime').textContent = `${selectedDateStr} · ${time}`;
+            document.getElementById('conf-price').textContent = priceText;
+
+            const modal = document.getElementById('confirmation-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmationModal() {
+            const modal = document.getElementById('confirmation-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateBookingBadge() {
+            const badge = document.getElementById('booking-count-badge');
+            if (myBookings.length > 0) {
+                badge.textContent = myBookings.length;
+                badge.classList.remove('hidden');
+            }
+        }
+
+        function openMyBookingsModal() {
+            const container = document.getElementById('bookings-list-container');
+            if (myBookings.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-xs text-cocoaLight space-y-2">
+                        <div class="text-3xl">🧸</div>
+                        <p class="font-bold">No cute passes yet!</p>
+                        <button onclick="closeMyBookingsModal()" class="px-4 py-2 rounded-full bg-strawberryLight border border-cocoa text-cocoa font-bold">Pick a cutie & reserve now 💖</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = myBookings.map(b => `
+                    <div class="bg-white p-4 rounded-3xl border-2 border-cocoa shadow-sticker-sm text-xs space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-strawberryDark bg-strawberryLight px-2.5 py-0.5 rounded-full border border-cocoa/30">${b.ref}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-mintLight border border-cocoa/30 text-cocoa text-[10px] font-bold">Saved · Pay On-Site ✨</span>
+                        </div>
+                        <div class="font-bold text-sm text-cocoa pt-1">${b.miniature}</div>
+                        <div class="text-cocoaLight font-bold">📅 ${b.datetime}</div>
+                        <div class="text-cocoaLight">👤 ${b.name} · ${b.priceText}</div>
+                    </div>
+                `).join('');
+            }
+            const modal = document.getElementById('my-bookings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMyBookingsModal() {
+            const modal = document.getElementById('my-bookings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 8. EN / KR Language Toggle
+        const translations = {
+            en: {
+                navIntro: '✨ Studio',
+                navCollection: '🧸 Cuties',
+                navProcess: '🍵 90m Steps',
+                navBooking: '💌 Book Now',
+                locationBadge: 'Bukchon Hanok Village · 3 min from Anguk Stn.',
+                heroTitle: 'Paint Your Own Cute Piece of <span class="text-strawberry underline decoration-butter decoration-4 underline-offset-4">Seoul</span>! 🎨',
+                heroSubtitle: 'Join our cozy 90-minute plaster painting café! Color adorable chubby Seoul landmarks with dreamy pastel or traditional palettes and bring home your sweetest Korea souvenir.',
+                heroCardTitle: 'Cozy Art Date in Bukchon',
+                hl1Title: 'Super Easy!',
+                hl1Desc: 'Friendly step-by-step guide',
+                hl2Title: 'Free K-Tea',
+                hl2Desc: 'Sweet Omija & barley tea',
+                hl3Title: 'Safe Gift Box',
+                hl3Desc: 'Flight-ready ribbon box',
+                colTag: '✨ Plaster Cuties',
+                colTitle: 'Pick Your Miniature',
+                colHint: 'Tap a cutie! 👆',
+                procTag: '⏰ 90-Minute Fun',
+                procTitle: 'How It Works',
+                procSub: 'Tap each cute step to see what we\'ll do together!',
+                bookTag: '💌 Free Seat Hold',
+                bookTitle: 'Reserve Your Spot!',
+                bookSub: 'Zero online payment! Save your spot in 10 seconds and pay easily when you visit our studio.',
+                btnReserve: 'Reserve My Spot (No Payment!)',
+                stickyCta: 'Save My Spot ✨'
+            },
+            kr: {
+                navIntro: '✨ 스튜디오',
+                navCollection: '🧸 귀요미 도안',
+                navProcess: '🍵 90분 과정',
+                navBooking: '💌 바로 예약',
+                locationBadge: '북촌 한옥마을 · 안국역 2번 출구 도보 3분',
+                heroTitle: '귀엽고 사랑스러운 나만의 <span class="text-strawberry underline decoration-butter decoration-4 underline-offset-4">서울</span>을 칠해요! 🎨',
+                heroSubtitle: '아기자기한 북촌 공방에서 즐기는 90분 석고 미니어처 채색 카페! 몽글몽글 파스텔 톤이나 전통 오방색으로 세상에서 제일 귀여운 서울 기념품을 만들어 보세요.',
+                heroCardTitle: '북촌에서 즐기는 힐링 아트',
+                hl1Title: '똥손도 환영!',
+                hl1Desc: '친절한 1:1 단계별 가이드',
+                hl2Title: '웰컴 티 제공',
+                hl2Desc: '달콤한 오미자 & 보리차',
+                hl3Title: '리본 선물 포장',
+                hl3Desc: '기내 반입 안심 완충 박스',
+                colTag: '✨ 석고 귀요미들',
+                colTitle: '미니어처 도안 고르기',
+                colHint: '귀요미를 터치해 봐요! 👆',
+                procTag: '⏰ 90분 힐링 타임',
+                procTitle: '워크숍 체험 과정',
+                procSub: '단계별 카드를 눌러 즐거운 체험 과정을 확인하세요!',
+                bookTag: '💌 결제 없는 무료 찜하기',
+                bookTitle: '지금 자리 예약하기!',
+                bookSub: '온라인 결제 없이 10초 만에 자리를 찜하고, 스튜디오 방문 시 편하게 결제하세요.',
+                btnReserve: '결제 없이 자리 찜하기!',
+                stickyCta: '자리 찜하기 ✨'
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'kr' : 'en';
+            document.getElementById('lang-label').textContent = currentLang === 'en' ? 'KR 🇰🇷' : 'EN 🇺🇸';
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+        }
+    </script>
+</body>
+</html>
